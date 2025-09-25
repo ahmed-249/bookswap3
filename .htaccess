@@ -1,0 +1,41 @@
+# Enable URL rewriting
+RewriteEngine On
+
+# Redirect www to non-www (optional)
+#RewriteCond %{HTTP_HOST} ^www\.(.*)$ [NC]
+#RewriteRule ^(.*)$ http://%1/$1 [R=301,L]
+
+# HTTP to HTTPS redirect is disabled for HTTP-only hosting (InfinityFree). Uncomment when moving to HTTPS-enabled host.
+#RewriteCond %{HTTPS} off
+#RewriteRule ^ https://%{HTTP_HOST}%{REQUEST_URI} [L,R=301]
+
+# Deny access to sensitive files
+<FilesMatch "\.(htaccess|htpasswd|env|ini|log|sh|sql)$">
+  Order allow,deny
+  Deny from all
+</FilesMatch>
+
+# Prevent directory listing
+Options -Indexes
+
+# Set default index file
+DirectoryIndex index.php index.html
+
+# Basic security headers
+<IfModule mod_headers.c>
+  Header set X-Content-Type-Options "nosniff"
+  Header set X-Frame-Options "SAMEORIGIN"
+  Header set X-XSS-Protection "1; mode=block"
+</IfModule>
+
+# PHP error display (disable in production)
+#php_flag display_errors Off
+
+# Custom error pages (optional)
+#ErrorDocument 404 /error_pages/404.php
+#ErrorDocument 500 /error_pages/500.php
+
+# Pretty URLs for PHP (optional, if you want to use /page instead of /page.php)
+#RewriteCond %{REQUEST_FILENAME} !-f
+#RewriteCond %{REQUEST_FILENAME} !-d
+#RewriteRule ^([a-zA-Z0-9_-]+)$ $1.php [L] 
